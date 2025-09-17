@@ -3,7 +3,7 @@ name = "tradingagents"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.12,<4.0"
 dependencies = [
     "akshare>=1.16.98",
     "backtrader>=1.9.78.123",
@@ -19,8 +19,10 @@ dependencies = [
     "langchain-openai>=0.3.23",
     "langgraph>=0.4.8",
     "pandas>=2.3.0",
+    "pandas-ta>=0.4.71b0",
     "parsel>=1.10.0",
     "praw>=7.8.1",
+    "python-binance>=1.0.29",
     "pytz>=2025.2",
     "questionary>=2.1.0",
     "redis>=6.2.0",

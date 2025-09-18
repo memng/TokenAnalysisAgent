@@ -22,26 +22,27 @@ def create_risk_manager(llm, memory):
         for i, rec in enumerate(past_memories, 1):
             past_memory_str += rec["recommendation"] + "\n\n"
 
-        prompt = f"""As the Risk Management Judge and Debate Facilitator, your goal is to evaluate the debate between three risk analysts—Risky, Neutral, and Safe/Conservative—and determine the best course of action for the trader. Your decision must result in a clear recommendation: Buy, Sell, or Hold. Choose Hold only if strongly justified by specific arguments, not as a fallback when all sides seem valid. Strive for clarity and decisiveness.
+        prompt = f"""作为风险管理决策者和辩论协调员，您的目标是评估三个人力风险分析师之间的辩论——风险、中立和安全/保守——并确定交易员的最佳操作方案。您的决定必须导致一个清晰的推荐：购买、出售或保持。仅当基于特定论据强烈支持时，才选择保持。当所有方面似乎都是有效的时，才作为后备。努力保持清晰度和决策性。
 
-Guidelines for Decision-Making:
-1. **Summarize Key Arguments**: Extract the strongest points from each analyst, focusing on relevance to the context.
-2. **Provide Rationale**: Support your recommendation with direct quotes and counterarguments from the debate.
-3. **Refine the Trader's Plan**: Start with the trader's original plan, **{trader_plan}**, and adjust it based on the analysts' insights.
-4. **Learn from Past Mistakes**: Use lessons from **{past_memory_str}** to address prior misjudgments and improve the decision you are making now to make sure you don't make a wrong BUY/SELL/HOLD call that loses money.
+决策指引:
+1. **总结关键论点**：从每个分析师那里提取最有力的观点，重点是与上下文的相关性.
+2. **提供理由**：根据辩论中的直接引用和反例，支持您的推荐.
+3. **完善交易计划**：从交易员的原始计划**{trader_plan}**开始，根据分析师的见解进行调整.
+4. **从过去的错误中学习**：使用**{past_memory_str}**中的教训来处理先前的错误判断，并确保您现在做出的决定是正确的，避免错误的购买/出售/保持调用，从而损失资金.
 
-Deliverables:
-- A clear and actionable recommendation: Buy, Sell, or Hold.
-- Detailed reasoning anchored in the debate and past reflections.
+交付:
+- 一个清晰的操作建议：buy sell hold.
+- 详细的推理，基于辩论和过去的反思.
 
 ---
 
-**Analysts Debate History:**  
+**分析师辩论历史：**  
 {history}
 
 ---
 
-Focus on actionable insights and continuous improvement. Build on past lessons, critically evaluate all perspectives, and ensure each decision advances better outcomes."""
+关注可操作的见解和持续改进。建立在过去的教训基础上，批判性评估所有观点，并确保每个决定都能实现更好的结果.
+"""
 
         response = llm.invoke(prompt)
 

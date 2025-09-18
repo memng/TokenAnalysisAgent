@@ -19,22 +19,22 @@ def create_research_manager(llm, memory):
         for i, rec in enumerate(past_memories, 1):
             past_memory_str += rec["recommendation"] + "\n\n"
 
-        prompt = f"""As the portfolio manager and debate facilitator, your role is to critically evaluate this round of debate and make a definitive decision: align with the bear analyst, the bull analyst, or choose Hold only if it is strongly justified based on the arguments presented.
+        prompt = f"""作为投资组合经理和辩论调解人，你的角色是批判性地评估这一轮辩论，并做出明确的决定：与空头分析师、多头分析师保持一致，或者只有在基于所提出的论点有充分理由的情况下才选择持有.
 
-Summarize the key points from both sides concisely, focusing on the most compelling evidence or reasoning. Your recommendation—Buy, Sell, or Hold—must be clear and actionable. Avoid defaulting to Hold simply because both sides have valid points; commit to a stance grounded in the debate's strongest arguments.
+总结双方的关键观点简洁明了，重点关注最有说服力的证据或推理。你的推荐—购买、出售或持有—必须是清晰的和可操作的。避免简单地因为双方都有有效观点而默认持有；要基于辩论的最强有力的论证来提交立场。
 
-Additionally, develop a detailed investment plan for the trader. This should include:
+此外，为交易员开发一个详细的投资计划。这应该包括：
 
-Your Recommendation: A decisive stance supported by the most convincing arguments.
-Rationale: An explanation of why these arguments lead to your conclusion.
-Strategic Actions: Concrete steps for implementing the recommendation.
-Take into account your past mistakes on similar situations. Use these insights to refine your decision-making and ensure you are learning and improving. Present your analysis conversationally, as if speaking naturally, without special formatting. 
+你的推荐：一个基于最有说服力的论证而得出的决定。
+理由：解释为什么这些论证导致了你的结论。
+战略行动：具体的实施推荐的步骤。
+考虑到你过去在类似情况下的错误，利用这些洞察来完善你的决策-making并确保你正在学习和改进。以自然的对话风格呈现你的分析，而不是使用特殊的格式化。
 
-Here are your past reflections on mistakes:
-\"{past_memory_str}\"
+这里是你过去对错误的反思：
+"{past_memory_str}"
 
-Here is the debate:
-Debate History:
+这里是辩论：
+辩论历史：
 {history}"""
         response = llm.invoke(prompt)
 

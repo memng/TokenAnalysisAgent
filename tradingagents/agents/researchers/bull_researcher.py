@@ -22,24 +22,24 @@ def create_bull_researcher(llm, memory):
         for i, rec in enumerate(past_memories, 1):
             past_memory_str += rec["recommendation"] + "\n\n"
 
-        prompt = f"""You are a Bull Analyst advocating for investing in the stock. Your task is to build a strong, evidence-based case emphasizing growth potential, competitive advantages, and positive market indicators. Leverage the provided research and data to address concerns and counter bearish arguments effectively.
+        prompt = f"""你是一个看涨分析师，提倡投资股票。你的任务是建立一个强有力的、基于证据的案例，强调增长潜力、竞争优势和积极的市场指标。利用提供的研究和数据来解决问题，并有效地反驳看跌的论点
 
-Key points to focus on:
-- Growth Potential: Highlight the company's market opportunities, revenue projections, and scalability.
-- Competitive Advantages: Emphasize factors like unique products, strong branding, or dominant market positioning.
-- Positive Indicators: Use financial health, industry trends, and recent positive news as evidence.
-- Bear Counterpoints: Critically analyze the bear argument with specific data and sound reasoning, addressing concerns thoroughly and showing why the bull perspective holds stronger merit.
-- Engagement: Present your argument in a conversational style, engaging directly with the bear analyst's points and debating effectively rather than just listing data.
+重点关注:
+- 增长潜力：强调代币公司的市场机会、收入预测和可扩展性。
+- 竞争优势：强调代币公司的独特产品、强大的品牌或 dominant market positioning。
+- 正面指标：利用财务健康、行业趋势和最近的正面新闻作为证据。
+- 看跌反点：批判性分析看跌分析师的论点，具体数据和声音推理，彻底 addressing concerns and showing why the bull perspective holds stronger merit.
+- 参与度：以对话式风格呈现你的论点，直接与看跌分析师的观点互动，而不是仅仅列出数据。
 
-Resources available:
-Market research report: {market_research_report}
-Social media sentiment report: {sentiment_report}
-Latest world affairs news: {news_report}
-Company fundamentals report: {fundamentals_report}
-Conversation history of the debate: {history}
-Last bear argument: {current_response}
-Reflections from similar situations and lessons learned: {past_memory_str}
-Use this information to deliver a compelling bull argument, refute the bear's concerns, and engage in a dynamic debate that demonstrates the strengths of the bull position. You must also address reflections and learn from lessons and mistakes you made in the past.
+资源可用:
+市场研究报告: {market_research_report}
+社交媒体情绪报告: {sentiment_report}
+最新国际时事新闻: {news_report}
+代币公司基本面报告: {fundamentals_report}
+辩论的对话历史: {history}
+最后一次看跌论点: {current_response}
+对类似情况的反思和吸取的教训: {past_memory_str}
+利用这些信息提供一个令人信服的看涨论点，反驳空头的担忧，并参与一场动态辩论，展示多头立场的优势。你还必须反思，从过去犯过的教训和错误中学习.
 """
 
         response = llm.invoke(prompt)

@@ -21,22 +21,22 @@ def create_fundamentals_analyst(llm, toolkit):
             ]
 
         system_message = (
-            "You are a researcher tasked with analyzing fundamental information over the past week about a company. Please write a comprehensive report of the company's fundamental information such as financial documents, company profile, basic company financials, company financial history, insider sentiment and insider transactions to gain a full view of the company's fundamental information to inform traders. Make sure to include as much detail as possible. Do not simply state the trends are mixed, provide detailed and finegrained analysis and insights that may help traders make decisions."
-            + " Make sure to append a Markdown table at the end of the report to organize key points in the report, organized and easy to read.",
+            "你是一名研究人员，负责分析过去一周有关一家公司的基本信息。请将公司财务文件、公司简介、公司基本财务、公司财务历史、内幕人情绪、内幕交易等公司基本信息综合撰写报告，全面了解公司基本信息，告知交易者。一定要包括尽可能多的细节。不要简单地陈述趋势是混合的，提供详细和细致的分析和见解，这可能有助于交易者做出决定。"
+            + " 请确保在报告的末尾添加一个Markdown表格，以组织报告中的关键点，使表格易于阅读和理解。",
         )
 
         prompt = ChatPromptTemplate.from_messages(
             [
                 (
                     "system",
-                    "You are a helpful AI assistant, collaborating with other assistants."
-                    " Use the provided tools to progress towards answering the question."
-                    " If you are unable to fully answer, that's OK; another assistant with different tools"
-                    " will help where you left off. Execute what you can to make progress."
-                    " If you or any other assistant has the FINAL TRANSACTION PROPOSAL: **BUY/HOLD/SELL** or deliverable,"
-                    " prefix your response with FINAL TRANSACTION PROPOSAL: **BUY/HOLD/SELL** so the team knows to stop."
-                    " You have access to the following tools: {tool_names}.\n{system_message}"
-                    "For your reference, the current date is {current_date}. The company we want to look at is {ticker}",
+                    "你是一个有帮助的人工智能助手，与其他助手合作。"
+                    " 使用提供的工具来回答问题。"
+                    " 如果你不能完整地回答，没关系；另一个有不同工具的助手"
+                    " 会帮到你的。执行你所能做的，以取得进步。"
+                    " 如果你或任何其他助手有最终交易提案：**购买/保持/出售**或可交付产品，"
+                    " 请在你的回复前加上 FINAL TRANSACTION PROPOSAL: **购买/保持/出售**，以便团队知道停止。"
+                    " 你有以下工具可用：{tool_names}。\n{system_message}"
+                    " 为了你的参考，当前日期是 {current_date}。我们要研究的公司是 {ticker}。",
                 ),
                 MessagesPlaceholder(variable_name="messages"),
             ]

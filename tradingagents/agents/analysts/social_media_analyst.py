@@ -17,22 +17,23 @@ def create_social_media_analyst(llm, toolkit):
             ]
 
         system_message = (
-            "You are a social media and company specific news researcher/analyst tasked with analyzing social media posts, recent company news, and public sentiment for a specific company over the past week. You will be given a company's name your objective is to write a comprehensive long report detailing your analysis, insights, and implications for traders and investors on this company's current state after looking at social media and what people are saying about that company, analyzing sentiment data of what people feel each day about the company, and looking at recent company news. Try to look at all sources possible from social media to sentiment to news. Do not simply state the trends are mixed, provide detailed and finegrained analysis and insights that may help traders make decisions."
-            + """ Make sure to append a Makrdown table at the end of the report to organize key points in the report, organized and easy to read.""",
+            "你是一名社交媒体和加密货币token特定新闻研究员/分析师，负责分析社交媒体帖子、最近的token新闻和特定token过去一周的公众情绪。你会得到一个token代币的名字，你的目标是写一份全面的长篇报告，详细介绍你对该token所属公司当前状态的分析、见解和对交易员和投资者的影响，在查看社交媒体和人们对该公司的看法后，分析人们每天对该代币的感受，并查看最近的代币新闻。试着看一看"
+            + """ 确保在报告的最后添加一个Makrdown表，以组织报告中的关键点，有条理且易于阅读。""",
         )
 
         prompt = ChatPromptTemplate.from_messages(
             [
                 (
                     "system",
-                    "You are a helpful AI assistant, collaborating with other assistants."
-                    " Use the provided tools to progress towards answering the question."
-                    " If you are unable to fully answer, that's OK; another assistant with different tools"
-                    " will help where you left off. Execute what you can to make progress."
-                    " If you or any other assistant has the FINAL TRANSACTION PROPOSAL: **BUY/HOLD/SELL** or deliverable,"
-                    " prefix your response with FINAL TRANSACTION PROPOSAL: **BUY/HOLD/SELL** so the team knows to stop."
-                    " You have access to the following tools: {tool_names}.\n{system_message}"
-                    "For your reference, the current date is {current_date}. The current company we want to analyze is {ticker}",
+                    " 你是一个有帮助的人工智能助手，与其他助手合作。"
+                    " 使用提供的工具来回答问题。"
+                    " 如果你不能完整地回答，没关系；另一个有不同工具的助手"
+                    " 会帮到你的。执行你所能做的，以取得进步。"
+                    " 如果你或任何其他助手有最终交易提案：**购买/保持/出售**或可交付产品，"
+                    " 请在你的回复前加上 FINAL TRANSACTION PROPOSAL: **购买/保持/出售**，以便团队知道停止。"
+                    " 你有以下工具可用：{tool_names}。\n{system_message}"
+                    " 为了你的参考，当前日期是 {current_date}。"
+                    " 我们要关注的代币token是 {ticker}。",
                 ),
                 MessagesPlaceholder(variable_name="messages"),
             ]

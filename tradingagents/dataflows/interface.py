@@ -1,19 +1,23 @@
-from typing import Annotated, Dict
+import os
+from datetime import datetime
+
+from typing import Annotated
+from dateutil.relativedelta import relativedelta
+from concurrent.futures import ThreadPoolExecutor
+
+from tqdm import tqdm
+import yfinance as yf
+from openai import OpenAI
+from binance.client import Client
+import pandas as pd
+import pandas_ta as ta
+
+from .config import get_config, set_config, DATA_DIR
 from .reddit_utils import fetch_top_from_category
 from .yfin_utils import *
 from .stockstats_utils import *
 from .googlenews_utils import *
 from .finnhub_utils import get_data_in_range
-from dateutil.relativedelta import relativedelta
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
-import json
-import os
-import pandas as pd
-from tqdm import tqdm
-import yfinance as yf
-from openai import OpenAI
-from .config import get_config, set_config, DATA_DIR
 
 
 def get_finnhub_news(
@@ -805,3 +809,82 @@ def get_fundamentals_openai(ticker, curr_date):
     )
 
     return response.output[1].content[0].text
+    
+
+def get_stock_indicators_binance(ticker, curr_date):
+    # 初始化客户端（公共数据，不需要 API Key）
+    client = Client()
+    # 获取BTC/USDT日线数据
+    end_time = int(datetime.strptime(curr_date, "%Y-%m-%d").timestamp() * 1000)
+    klines = client.get_klines(symbol=ticker, interval=Client.KLINE_INTERVAL_1DAY, limit=500, endTime=end_time)
+    # 转换为DataFrame
+    df = pd.DataFrame(klines, columns=[
+        "open_time","open","high","low","close","volume","close_time",
+        "qav","num_trades","taker_base_vol","taker_quote_vol","ignore"
+    ])
+
+    df["open"] = df["open"].astype(float)
+    df["high"] = df["high"].astype(float)
+    df["low"] = df["low"].astype(float)
+    df["close"] = df["close"].astype(float)
+    df["volume"] = df["volume"].astype(float)
+    df["time"] = pd.to_datetime(df["open_time"], unit="ms")
+
+    # === 计算指标 ===
+    df["close_50_sma"] = ta.sma(df["close"], length=50)
+    df["close_200_sma"] = ta.sma(df["close"], length=200)
+    df["close_10_ema"] = ta.ema(df["close"], length=10)
+    macd = ta.macd(df["close"], fast=12, slow=26, signal=9)
+
+    # 使用更安全的方式访问MACD数据
+    if macd is not None and len(macd.columns) >= 3:
+        df["macd"] = macd.iloc[:, 0]   # MACD线
+        df["macds"] = macd.iloc[:, 1]  # 信号线
+        df["macdh"] = macd.iloc[:, 2]  # MACD柱状图
+    else:
+        df["macd"] = None
+        df["macds"] = None
+        df["macdh"] = None
+    df["rsi"] = ta.rsi(df["close"], length=14)
+    bb = ta.bbands(df["close"], length=20, std=2)
+
+    # 使用更安全的方式访问布林带数据
+    if bb is not None and len(bb.columns) >= 3:
+        # 通常布林带返回的列顺序是：下轨、中轨、上轨
+        df["boll_lb"] = bb.iloc[:, 0]  # 下轨 (Lower Band)
+        df["boll"] = bb.iloc[:, 1]     # 中轨 (Middle Band) 
+        df["boll_ub"] = bb.iloc[:, 2]  # 上轨 (Upper Band)
+    else:
+        # 设置默认值避免后续错误
+        df["boll_lb"] = None
+        df["boll"] = None  
+        df["boll_ub"] = None
+    df["atr"] = ta.atr(df["high"], df["low"], df["close"], length=14)
+    df["vwma"] = ta.vwma(df["close"], df["volume"], length=50)
+
+    data = df.tail(7)[[
+        "close","close_50_sma","close_200_sma","close_10_ema",
+        "macd","macds","macdh","rsi",
+        "boll_lb","boll","boll_ub",
+        "atr","vwma"
+    ]]
+    return data.to_csv(index=False)
+
+def get_stock_base_binance(ticker, curr_date):
+    client = Client()
+    endTime = int(datetime.strptime(curr_date, "%Y-%m-%d").timestamp() * 1000)
+    klines = client.get_klines(symbol=ticker, interval=Client.KLINE_INTERVAL_1DAY, limit=100, endTime=endTime)
+    df = pd.DataFrame(klines, columns=[
+        "open_time","open","high","low","close","volume","close_time",
+        "qav","num_trades","taker_base_vol","taker_quote_vol","ignore"
+    ])
+    df["open"] = df["open"].astype(float)
+    df["high"] = df["high"].astype(float)
+    df["low"] = df["low"].astype(float)
+    df["close"] = df["close"].astype(float)
+    df["volume"] = df["volume"].astype(float)
+    df["time"] = pd.to_datetime(df["open_time"], unit="ms")
+    data = df.tail(7)[[
+       "time","open","high","low","close",
+    ]]
+    return data.to_csv(index=False)

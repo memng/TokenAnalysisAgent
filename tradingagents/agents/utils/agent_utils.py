@@ -345,16 +345,16 @@ class Toolkit:
     @tool
     def get_google_news(
         query: Annotated[str, "Query to search with"],
-        curr_date: Annotated[str, "Curr date in yyyy-mm-dd format"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
     ):
         """
-        Retrieve the latest news from Google News based on a query and date range.
+        通过google新闻api检索最新关于查询的新闻
         Args:
-            query (str): Query to search with
-            curr_date (str): Current date in yyyy-mm-dd format
-            look_back_days (int): How many days to look back
+            query (str): 查询关键词
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
+            look_back_days (int): 检索过去多少天的新闻，默认7天
         Returns:
-            str: A formatted string containing the latest news from Google News based on the query and date range.
+            str: 最新关于查询的新闻
         """
 
         google_news_results = interface.get_google_news(query, curr_date, 7)
@@ -364,16 +364,16 @@ class Toolkit:
     @staticmethod
     @tool
     def get_stock_news_openai(
-        ticker: Annotated[str, "the company's ticker"],
-        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        ticker: Annotated[str, "代币token交易对"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
     ):
         """
-        Retrieve the latest news about a given stock by using OpenAI's news API.
+        通过openAi的新闻api检索最新关于代币token交易对的新闻
         Args:
-            ticker (str): Ticker of a company. e.g. AAPL, TSM
-            curr_date (str): Current date in yyyy-mm-dd format
+            ticker (str): token名称. e.g. aave, acx
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
         Returns:
-            str: A formatted string containing the latest news about the company on the given date.
+            str: 最新关于代币token的新闻
         """
 
         openai_news_results = interface.get_stock_news_openai(ticker, curr_date)
@@ -383,14 +383,14 @@ class Toolkit:
     @staticmethod
     @tool
     def get_global_news_openai(
-        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
     ):
         """
-        Retrieve the latest macroeconomics news on a given date using OpenAI's macroeconomics news API.
+        通过openAi的新闻api检索最新的宏观经济新闻
         Args:
-            curr_date (str): Current date in yyyy-mm-dd format
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
         Returns:
-            str: A formatted string containing the latest macroeconomic news on the given date.
+            str: 最新的宏观经济新闻
         """
 
         openai_news_results = interface.get_global_news_openai(curr_date)
@@ -400,16 +400,16 @@ class Toolkit:
     @staticmethod
     @tool
     def get_fundamentals_openai(
-        ticker: Annotated[str, "the company's ticker"],
-        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        ticker: Annotated[str, "代币token"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
     ):
         """
-        Retrieve the latest fundamental information about a given stock on a given date by using OpenAI's news API.
+        通过openAi的新闻api检索最新关于代币token的基本面信息
         Args:
-            ticker (str): Ticker of a company. e.g. AAPL, TSM
-            curr_date (str): Current date in yyyy-mm-dd format
+            ticker (str): 代币token名称. e.g. aave, acx
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
         Returns:
-            str: A formatted string containing the latest fundamental information about the company on the given date.
+            str: 最新关于代币token的基本面信息
         """
 
         openai_fundamentals_results = interface.get_fundamentals_openai(
@@ -417,3 +417,41 @@ class Toolkit:
         )
 
         return openai_fundamentals_results
+
+    @staticmethod
+    @tool
+    def get_stock_base_binance(
+        ticker: Annotated[str, "交易对信息，例如：BTCUSDT"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
+    ):
+        """
+        从币安api获取交易对的基础指标
+        Args:
+            ticker (str): 交易对信息，例如：BTCUSDT
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
+        Returns:
+            str: 交易对的基础指标，从当前时间往前追溯7天数据
+        """
+
+        binance_stock_base_results = interface.get_stock_base_binance(ticker, curr_date)
+
+        return binance_stock_base_results
+
+    @staticmethod
+    @tool
+    def get_stock_indicators_binance(
+        ticker: Annotated[str, "交易对信息，例如：BTCUSDT"],
+        curr_date: Annotated[str, "当前时间，格式为：yyyy-mm-dd"],
+    ):
+        """
+        从币安api获取交易对并计算出技术指标
+        Args:
+            ticker (str): 交易对信息，例如：BTCUSDT
+            curr_date (str): 当前时间，格式为：yyyy-mm-dd
+        Returns:
+            str: 交易对的技术指标，从当前时间往前追溯7天数据
+        """
+
+        binance_stock_indicators_results = interface.get_stock_indicators_binance(ticker, curr_date)
+
+        return binance_stock_indicators_results

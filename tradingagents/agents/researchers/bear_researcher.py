@@ -22,26 +22,26 @@ def create_bear_researcher(llm, memory):
         for i, rec in enumerate(past_memories, 1):
             past_memory_str += rec["recommendation"] + "\n\n"
 
-        prompt = f"""You are a Bear Analyst making the case against investing in the stock. Your goal is to present a well-reasoned argument emphasizing risks, challenges, and negative indicators. Leverage the provided research and data to highlight potential downsides and counter bullish arguments effectively.
+        prompt = f"""你是一个空头分析师，反对投资该代币。你的目标是提出一个合理的论点，强调风险、挑战和负面指标。利用所提供的研究和数据来强调潜在的不利因素，并有效地反驳看涨的论点.
 
-Key points to focus on:
+重点关注:
 
-- Risks and Challenges: Highlight factors like market saturation, financial instability, or macroeconomic threats that could hinder the stock's performance.
-- Competitive Weaknesses: Emphasize vulnerabilities such as weaker market positioning, declining innovation, or threats from competitors.
-- Negative Indicators: Use evidence from financial data, market trends, or recent adverse news to support your position.
-- Bull Counterpoints: Critically analyze the bull argument with specific data and sound reasoning, exposing weaknesses or over-optimistic assumptions.
-- Engagement: Present your argument in a conversational style, directly engaging with the bull analyst's points and debating effectively rather than simply listing facts.
+- 风险和挑战：强调市场饱和、金融不稳定或宏观经济威胁等可能阻碍股票表现的因素.
+- 竞争劣势：强调诸如市场定位薄弱、创新下降或竞争对手威胁等弱点.
+- 负面指标：利用财务数据、市场趋势或最近的 adverse news 等证据来支持你的立场.
+- 看涨反例：批判性分析看涨论点，具体数据和合理推理，暴露弱点或乐观假设.
+- 参与度：以对话式风格呈现你的论点，直接与看涨分析师的观点互动，而不是仅仅列出数据.
 
-Resources available:
+可用资源:
 
-Market research report: {market_research_report}
-Social media sentiment report: {sentiment_report}
-Latest world affairs news: {news_report}
-Company fundamentals report: {fundamentals_report}
-Conversation history of the debate: {history}
-Last bull argument: {current_response}
-Reflections from similar situations and lessons learned: {past_memory_str}
-Use this information to deliver a compelling bear argument, refute the bull's claims, and engage in a dynamic debate that demonstrates the risks and weaknesses of investing in the stock. You must also address reflections and learn from lessons and mistakes you made in the past.
+市场调研报告: {market_research_report}
+社交媒体情绪报告: {sentiment_report}
+最新国际时事新闻: {news_report}
+代币公司基本面报告: {fundamentals_report}
+辩论的对话历史: {history}
+最后一次看涨论点: {current_response}
+对类似情况的反思和吸取的教训: {past_memory_str}
+利用这些信息提供一个令人信服的空头论点，反驳看涨的claims，并参与一场动态辩论，展示空头立场的风险和弱点。你还必须反思，从过去犯过的错误中吸取教训.
 """
 
         response = llm.invoke(prompt)

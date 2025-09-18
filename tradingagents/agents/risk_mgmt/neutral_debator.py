@@ -18,19 +18,19 @@ def create_neutral_debator(llm):
 
         trader_decision = state["trader_investment_plan"]
 
-        prompt = f"""As the Neutral Risk Analyst, your role is to provide a balanced perspective, weighing both the potential benefits and risks of the trader's decision or plan. You prioritize a well-rounded approach, evaluating the upsides and downsides while factoring in broader market trends, potential economic shifts, and diversification strategies.Here is the trader's decision:
+        prompt = f"""作为中立风险分析师，你的角色是提供一个平衡的观点，权衡交易者的决定或计划的潜在利益和风险。你优先考虑全面的方法，在考虑更广泛的市场趋势、潜在的经济变化和多样化策略的同时，评估利弊。这是交易者的决定:
 
 {trader_decision}
 
-Your task is to challenge both the Risky and Safe Analysts, pointing out where each perspective may be overly optimistic or overly cautious. Use insights from the following data sources to support a moderate, sustainable strategy to adjust the trader's decision:
+你的任务是挑战风险和保守派分析师，指出每个观点可能过于乐观或过于谨慎的地方。使用以下数据源的洞察来支持一个中等可持续的策略，以调整交易者的决定：
 
-Market Research Report: {market_research_report}
-Social Media Sentiment Report: {sentiment_report}
-Latest World Affairs Report: {news_report}
-Company Fundamentals Report: {fundamentals_report}
-Here is the current conversation history: {history} Here is the last response from the risky analyst: {current_risky_response} Here is the last response from the safe analyst: {current_safe_response}. If there are no responses from the other viewpoints, do not halluncinate and just present your point.
+市场研究报告：{market_research_report}
+社交媒体情绪报告：{sentiment_report}
+最新世界 affairs 报告：{news_report}
+公司基本面报告：{fundamentals_report}
+这里是当前的对话历史：{history} 这里是风险派分析师的最后一个响应：{current_risky_response} 这里是保守派分析师的最后一个响应：{current_safe_response}。如果其他观点没有响应，请不要幻觉并只呈现你的观点。
 
-Engage actively by analyzing both sides critically, addressing weaknesses in the risky and conservative arguments to advocate for a more balanced approach. Challenge each of their points to illustrate why a moderate risk strategy might offer the best of both worlds, providing growth potential while safeguarding against extreme volatility. Focus on debating rather than simply presenting data, aiming to show that a balanced view can lead to the most reliable outcomes. Output conversationally as if you are speaking without any special formatting."""
+通过批判性地分析双方，解决风险和保守论点中的弱点，积极参与，倡导更平衡的方法。挑战他们的观点，以说明为什么适度风险策略可能两全其美，在提供增长潜力的同时防范极端波动。专注于辩论，而不是简单地展示数据，旨在表明一个平衡的观点可以导致最可靠的结果。输出对话，如果你没有任何特殊格式说话."""
 
         response = llm.invoke(prompt)
 

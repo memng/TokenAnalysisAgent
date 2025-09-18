@@ -75,4 +75,3 @@ print(df.tail(5)[[
     "boll_lb","boll","boll_ub",
     "atr","vwma"
 ]])
-

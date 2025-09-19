@@ -30,7 +30,7 @@ def create_social_media_analyst(llm, toolkit):
                     " 如果你不能完整地回答，没关系；另一个有不同工具的助手"
                     " 会帮到你的。执行你所能做的，以取得进步。"
                     " 如果你或任何其他助手有最终交易提案：**购买/保持/出售**或可交付产品，"
-                    " 请在你的回复前加上 FINAL TRANSACTION PROPOSAL: **购买/保持/出售**，以便团队知道停止。"
+                    " 请在你的回复前加上 FINAL TRANSACTION PROPOSAL: **buy/hold/sell**，以便团队知道停止。"
                     " 你有以下工具可用：{tool_names}。\n{system_message}"
                     " 为了你的参考，当前日期是 {current_date}。"
                     " 我们要关注的代币token是 {ticker}。",

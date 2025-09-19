@@ -1,3 +1,4 @@
 {
-    "python.linting.lintOnSave": true
+    "python.linting.lintOnSave": true,
+    "python.linting.lintOnChange": true
 }

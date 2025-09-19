@@ -12,6 +12,7 @@ from binance.client import Client
 import pandas as pd
 import pandas_ta as ta
 
+from tradingagents.default_config import DEFAULT_CONFIG
 from .config import get_config, set_config, DATA_DIR
 from .reddit_utils import fetch_top_from_category
 from .yfin_utils import *
@@ -707,7 +708,7 @@ def get_YFin_data(
 
 
 def get_stock_news_openai(ticker, curr_date):
-    config = get_config()
+    config = DEFAULT_CONFIG
     client = OpenAI(base_url=config["backend_url"])
 
     response = client.responses.create(
@@ -742,7 +743,7 @@ def get_stock_news_openai(ticker, curr_date):
 
 
 def get_global_news_openai(curr_date):
-    config = get_config()
+    config = DEFAULT_CONFIG
     client = OpenAI(base_url=config["backend_url"])
 
     response = client.responses.create(
@@ -777,7 +778,7 @@ def get_global_news_openai(curr_date):
 
 
 def get_fundamentals_openai(ticker, curr_date):
-    config = get_config()
+    config = DEFAULT_CONFIG
     client = OpenAI(base_url=config["backend_url"])
 
     response = client.responses.create(

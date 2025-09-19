@@ -12,8 +12,8 @@ def create_market_analyst(llm, toolkit):
 
         if toolkit.config["online_tools"]:
             tools = [
-                toolkit.get_YFin_data_online,
-                toolkit.get_stockstats_indicators_report_online,
+                toolkit.get_stock_base_binance,
+                toolkit.get_stock_indicators_binance,
             ]
         else:
             tools = [
@@ -60,7 +60,7 @@ macds: MACD信号：MACD线的EMA平滑。用法：使用MACD线交叉触发交�
                     " 会帮助你继续。"
                     " 执行你能做的任何事情来继续前进。"
                     " 如果你或任何其他助手有最终的交易建议：**购买/保持/出售**或可交付产品，"
-                    " 请在你的响应中添加前缀：FINAL TRANSACTION PROPOSAL: **购买/保持/出售**，"
+                    " 请在你的响应中添加前缀：FINAL TRANSACTION PROPOSAL: **buy/hold/sell**，"
                     " 以便团队知道停止。"
                     " 你有以下工具可用：{tool_names}。\n{system_message}"
                     " 为了你的参考，当前日期是 {current_date}。"
